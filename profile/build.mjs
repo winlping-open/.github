@@ -26,10 +26,10 @@ const WANT_CHECK = argv.has('--check');
 const WANT_PREVIEW = !argv.has('--no-preview');
 
 const STATUS = {
-  active:   { label: 'ACTIVE',   color: '22c55e' },
-  wip:      { label: 'WIP',      color: 'eab308' },
-  planning: { label: 'PLANNING', color: '38bdf8' },
-  archived: { label: 'ARCHIVED', color: '94a3b8' },
+  active:   { label: 'ACTIVE',   badge: '● ACTIVE',   color: '00ff41' },
+  wip:      { label: 'WIP',      badge: '● WIP',      color: 'eab308' },
+  planning: { label: 'PLANNING', badge: '● PLANNING', color: '38bdf8' },
+  archived: { label: 'ARCHIVED', badge: '● INACTIVE', color: '94a3b8' },
 };
 
 const LANG_COLOR = {
@@ -89,7 +89,7 @@ function xml(value) {
 
 const shieldPart = (s) => encodeURIComponent(String(s).replace(/-/g, '--').replace(/ /g, '_'));
 
-function badgeUrl({ label, message, color = '22d3ee', labelColor = '0b1220', logo = '', logoColor = 'e2e8f0', style = 'flat-square' }) {
+function badgeUrl({ label, message, color = '22d3ee', labelColor = '03130b', logo = '', logoColor = 'dcffe4', style = 'flat-square' }) {
   let path;
   if (!label) path = `${shieldPart(message ?? label)}-${color}`;
   else if (message === undefined || message === '') path = `${shieldPart(label)}-${color}`;
@@ -266,10 +266,10 @@ function renderReadme(d, customBlock) {
     '',
     '<div align="center">',
     '  <p>',
-    `    ${badgeHtml({ label: 'REPOS', message: pad2(total), color: '22d3ee', logo: 'github', style: 'for-the-badge' }, `https://github.com/${c.owner}?tab=repositories`)}`,
+    `    ${badgeHtml({ label: 'REPOS', message: pad2(total), color: '00ff41', logo: 'github', style: 'for-the-badge' }, `https://github.com/${c.owner}?tab=repositories`)}`,
     `    ${badgeHtml({ label: 'ACTIVE', message: pad2(activeCount), color: '4ade80', logo: 'git', style: 'for-the-badge' })}`,
-    `    ${badgeHtml({ label: 'OPEN SOURCE', color: 'a78bfa', style: 'for-the-badge' })}`,
-    `    ${badgeHtml({ label: 'BUILD', message: 'PASSING', color: '38bdf8', logo: 'githubactions', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'OPEN SOURCE', color: '22c55e', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'BUILD', message: 'PASSING', color: '0d8f3a', logo: 'githubactions', style: 'for-the-badge' })}`,
     `    ${badgeHtml({ label: 'LAST SYNC', message: today, color: '94a3b8', style: 'for-the-badge' })}`,
     '  </p>',
     '</div>',
@@ -298,7 +298,7 @@ function renderReadme(d, customBlock) {
     '',
     '<br>',
     '',
-    '## `01` PROJECT MATRIX <sub>开放作品索引</sub>',
+    '## `$ ls /srv/open-projects` <sub>开放作品索引 · PROJECT MATRIX</sub>',
     '',
     `> 所有开放作品地址集中于此 · 数据源 \`projects.json\` · 增删改后执行 \`node build.mjs\` 即可刷新`,
     '',
@@ -316,7 +316,7 @@ function renderReadme(d, customBlock) {
   /* --- project groups --- */
   groups.forEach((g, gi) => {
     p(
-      `### ${g.icon || '◈'} ${esc(g.label)} <sub>${esc(g.subtitle || '')}</sub>`,
+      `### ◈ ${esc(g.label)}.target <sub>${esc(g.subtitle || '')}</sub>`,
       '',
       '| IDX | PROJECT | STATUS / ACCESS |',
       '|:---:|:---|:---|',
@@ -333,7 +333,7 @@ function renderReadme(d, customBlock) {
         : '';
 
       const main = [
-        `**⬡ [${esc(x.name)}](${url})** &nbsp; <sub>${esc(x.title || '')}</sub>${x.featured ? ' &nbsp; ★ `FEATURED`' : ''}`,
+        `**⬡ [${esc(x.name)}.service](${url})** &nbsp; <sub>${esc(x.title || '')}</sub>${x.featured ? ' &nbsp; ★ `FEATURED`' : ''}`,
         '',
         esc(x.desc),
         '',
@@ -341,15 +341,15 @@ function renderReadme(d, customBlock) {
       ].join('<br>');
 
       const access = [
-        badgeMd({ label: st.label, color: st.color, style: 'for-the-badge' }) + (x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''),
+        badgeMd({ label: st.badge, color: st.color, style: 'for-the-badge' }) + (x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''),
         '',
-        badgeMd({ label: 'REPOSITORY', message: 'OPEN', color: '22d3ee', logo: 'github', style: 'flat-square' }, url),
-        docs ? badgeMd({ label: 'DOCS', message: 'README', color: '818cf8', logo: 'gitbook', style: 'flat-square' }, docs) : '',
+        badgeMd({ label: 'REPOSITORY', message: 'OPEN', color: '00ff41', logo: 'github', style: 'flat-square' }, url),
+        docs ? badgeMd({ label: 'DOCS', message: 'README', color: '0d8f3a', logo: 'gitbook', style: 'flat-square' }, docs) : '',
         demo ? badgeMd({ label: 'DEMO', message: 'LIVE', color: '4ade80', logo: 'vercel', style: 'flat-square' }, demo) : '',
         c.showStats !== false
-          ? badgeMd({ label: 'STARS' }, `${url}/stargazers`, `https://img.shields.io/github/stars${repoPath}?style=flat-square&color=a78bfa&label=STARS&labelColor=0b1220`)
+          ? badgeMd({ label: 'STARS' }, `${url}/stargazers`, `https://img.shields.io/github/stars${repoPath}?style=flat-square&color=4ade80&label=STARS&labelColor=03130b`)
           : '',
-        badgeMd({ label: 'ISSUES', message: 'OPEN', color: 'f472b6', logo: 'github', style: 'flat-square' }, `${url}/issues`),
+        badgeMd({ label: 'ISSUES', message: 'OPEN', color: 'eab308', logo: 'github', style: 'flat-square' }, `${url}/issues`),
       ].filter(Boolean).join('<br>');
 
       p(`| \`${pad2(Number(x.order) || gi + 1)}\` | ${main} | ${access} |`);
@@ -366,10 +366,10 @@ function renderReadme(d, customBlock) {
     const chunks = [];
     for (let i = 0; i < d.techStack.length; i += 7) chunks.push(d.techStack.slice(i, i + 7));
     p(
-      '## `02` TECH STACK <sub>技术栈矩阵</sub>',
+      '## `$ cat /etc/stack.list` <sub>技术栈矩阵</sub>',
       '',
       '<details>',
-      `<summary>▸ 展开查看 ${d.techStack.length} 项技术标签</summary>`,
+      `<summary>▸ ${d.techStack.length} modules loaded — 展开查看技术标签</summary>`,
       '',
       '<br>',
       '',
@@ -384,9 +384,9 @@ function renderReadme(d, customBlock) {
 
   /* --- connect --- */
   if ((c.links || []).length) {
-    p('## `03` CONNECT <sub>联络与入口</sub>', '', '<div align="center">', '  <p>');
+    p(`## \`$ whois ${esc(c.owner)}\` <sub>联络与入口</sub>`, '', '<div align="center">', '  <p>');
     for (const l of c.links) {
-      p(`    ${badgeHtml({ label: l.label, color: '38bdf8', style: 'for-the-badge' }, l.url)}`);
+      p(`    ${badgeHtml({ label: l.label, color: '00ff41', style: 'for-the-badge' }, l.url)}`);
     }
     p('  </p>', '</div>', '', '<br>', '');
   }
