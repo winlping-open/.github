@@ -17,12 +17,15 @@
   </p>
 </div>
 
+## 👋 Hey, this is Winlping Open Source
+
+涵盖后端、前端、大数据、云原生、AI 等领域，持续开放可复用的工程实践。
+
+> **01** open works &nbsp;·&nbsp; **01** actively maintained &nbsp;·&nbsp; **100%** open source
+
 ```text
 $ whoami
   winlping-open  /  技术分享 · 项目实战 · 开源交流
-
-$ cat ./manifest
-  涵盖后端、前端、大数据、云原生、AI 等领域，持续开放可复用的工程实践。
 
 $ ls -1 ./open-projects
   01  fast-gateway               Go           ACTIVE    Apache-2.0
@@ -33,7 +36,7 @@ $ status
 
 <br>
 
-## `$ ls /srv/open-projects` <sub>开放作品索引 · PROJECT MATRIX</sub>
+## 🛰 open-projects <sub>所有开放作品地址 · PROJECT MATRIX</sub>
 
 > 所有开放作品地址集中于此 · 数据源 `projects.json` · 增删改后执行 `node build.mjs` 即可刷新
 
@@ -41,18 +44,16 @@ $ status
 
 <sub>可用分组：`infra` / `toolkit` / `lab` &nbsp;·&nbsp; 在 <code>projects.json</code> 新增一条对象并指定 <code>group</code> 即自动归类，删除对象即下架。</sub>
 
-### ◈ INFRASTRUCTURE.target <sub>基础设施 / 核心组件</sub>
+### ◈ INFRASTRUCTURE <sub>基础设施 / 核心组件</sub>
 
-| IDX | PROJECT | STATUS / ACCESS |
-|:---:|:---|:---|
-| `01` | **⬡ [fast-gateway.service](https://github.com/winlping-open/fast-gateway)** &nbsp; <sub>高性能 API 网关</sub> &nbsp; ★ `FEATURED`<br><br>API 网关：路由转发 / 服务发现 / 负载均衡 / 熔断降级<br><br>![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&labelColor=03130b&logo=go&logoColor=dcffe4)&nbsp;`Gateway` · `微服务` · `Gin` | ![● ACTIVE](https://img.shields.io/badge/%E2%97%8F_ACTIVE-00ff41?style=for-the-badge&labelColor=03130b) &nbsp; <sub>Apache-2.0</sub><br>[![REPOSITORY](https://img.shields.io/badge/REPOSITORY-OPEN-00ff41?style=flat-square&labelColor=03130b&logo=github&logoColor=dcffe4)](https://github.com/winlping-open/fast-gateway)<br>[![DOCS](https://img.shields.io/badge/DOCS-README-0d8f3a?style=flat-square&labelColor=03130b&logo=gitbook&logoColor=dcffe4)](https://github.com/winlping-open/fast-gateway#readme)<br>[![STARS](https://img.shields.io/github/stars/winlping-open/fast-gateway?style=flat-square&color=4ade80&label=STARS&labelColor=03130b)](https://github.com/winlping-open/fast-gateway/stargazers)<br>[![ISSUES](https://img.shields.io/badge/ISSUES-OPEN-eab308?style=flat-square&labelColor=03130b&logo=github&logoColor=dcffe4)](https://github.com/winlping-open/fast-gateway/issues) |
+- **⬡ [fast-gateway](https://github.com/winlping-open/fast-gateway)** &nbsp; ★ `FEATURED` &nbsp;<sub>高性能 API 网关</sub> &nbsp;—&nbsp; API 网关：路由转发 / 服务发现 / 负载均衡 / 熔断降级 &nbsp;<sub>`Gateway` · `微服务` · `Gin`</sub><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&labelColor=03130b&logo=go&logoColor=dcffe4) &nbsp; ![● ACTIVE](https://img.shields.io/badge/%E2%97%8F_ACTIVE-00ff41?style=for-the-badge&labelColor=03130b) &nbsp; [![DOCS](https://img.shields.io/badge/DOCS-README-0d8f3a?style=flat-square&labelColor=03130b&logo=gitbook&logoColor=dcffe4)](https://github.com/winlping-open/fast-gateway#readme) &nbsp; [![STARS](https://img.shields.io/github/stars/winlping-open/fast-gateway?style=flat-square&color=4ade80&label=STARS&labelColor=03130b)](https://github.com/winlping-open/fast-gateway/stargazers) &nbsp; <sub>Apache-2.0</sub>
 
 <br>
 
-## `$ cat /etc/stack.list` <sub>技术栈矩阵</sub>
+## 🧰 tech-stack <sub>技术栈矩阵</sub>
 
 <details>
-<summary>▸ 22 modules loaded — 展开查看技术标签</summary>
+<summary>▸ Tell me more · 22 modules loaded — 展开查看技术标签</summary>
 
 <br>
 
@@ -62,7 +63,7 @@ $ status
 
 <br>
 
-## `$ whois winlping-open` <sub>联络与入口</sub>
+## 🤝 connect <sub>联络与入口 · whois winlping-open</sub>
 
 <div align="center">
   <p>
@@ -81,5 +82,5 @@ $ status
 ---
 
 <div align="center">
-  <sub>// AUTO BUILD &nbsp;·&nbsp; <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced 2026-11-29 &nbsp;·&nbsp; Winlping Open Source</sub>
+  <sub>Made with 💚 by Winlping Open Source &nbsp;·&nbsp; auto build: <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced 2026-11-29</sub>
 </div>

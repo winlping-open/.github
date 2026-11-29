@@ -274,14 +274,17 @@ function renderReadme(d, customBlock) {
     '  </p>',
     '</div>',
     '',
-    '```text',
-    '$ whoami',
-    `  ${c.owner}  /  ${c.taglineZh || 'open source workspace'}`,
-    '',
-    '$ cat ./manifest',
-    `  ${esc(c.intro || '')}`,
-    '',
-    '$ ls -1 ./open-projects',
+  '## 👋 Hey, this is ' + esc(c.displayName),
+  '',
+  esc(c.intro || ''),
+  '',
+  `> **${pad2(total)}** open works &nbsp;·&nbsp; **${pad2(activeCount)}** actively maintained &nbsp;·&nbsp; **100%** open source`,
+  '',
+  '```text',
+  '$ whoami',
+  `  ${c.owner}  /  ${c.taglineZh || 'open source workspace'}`,
+  '',
+  '$ ls -1 ./open-projects',
   );
   const listed = d.projects.slice().sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).slice(0, 8);
   for (const x of listed) {
@@ -298,7 +301,7 @@ function renderReadme(d, customBlock) {
     '',
     '<br>',
     '',
-    '## `$ ls /srv/open-projects` <sub>开放作品索引 · PROJECT MATRIX</sub>',
+    '## 🛰 open-projects <sub>所有开放作品地址 · PROJECT MATRIX</sub>',
     '',
     `> 所有开放作品地址集中于此 · 数据源 \`projects.json\` · 增删改后执行 \`node build.mjs\` 即可刷新`,
     '',
@@ -316,10 +319,8 @@ function renderReadme(d, customBlock) {
   /* --- project groups --- */
   groups.forEach((g, gi) => {
     p(
-      `### ◈ ${esc(g.label)}.target <sub>${esc(g.subtitle || '')}</sub>`,
+      `### ${esc(g.icon || '◈')} ${esc(g.label)} <sub>${esc(g.subtitle || '')}</sub>`,
       '',
-      '| IDX | PROJECT | STATUS / ACCESS |',
-      '|:---:|:---|:---|',
     );
     for (const x of g.items) {
       const st = STATUS[x.status || 'active'];
@@ -332,33 +333,26 @@ function renderReadme(d, customBlock) {
         ? badgeMd({ label: '', message: x.lang, alt: x.lang, color: LANG_COLOR[x.lang] || '22d3ee', logo: LANG_LOGO[x.lang] || '', style: 'flat-square' })
         : '';
 
-      const main = [
-        `**⬡ [${esc(x.name)}.service](${url})** &nbsp; <sub>${esc(x.title || '')}</sub>${x.featured ? ' &nbsp; ★ `FEATURED`' : ''}`,
-        '',
-        esc(x.desc),
-        '',
-        [langBadge, tags.trim() ? `&nbsp;${tags.trim()}` : ''].filter(Boolean).join(''),
-      ].join('<br>');
-
-      const access = [
-        badgeMd({ label: st.badge, color: st.color, style: 'for-the-badge' }) + (x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''),
-        '',
-        badgeMd({ label: 'REPOSITORY', message: 'OPEN', color: '00ff41', logo: 'github', style: 'flat-square' }, url),
-        docs ? badgeMd({ label: 'DOCS', message: 'README', color: '0d8f3a', logo: 'gitbook', style: 'flat-square' }, docs) : '',
+      const badgeRow = [
+        langBadge,
+        badgeMd({ label: st.badge, color: st.color, style: 'for-the-badge' }),
         demo ? badgeMd({ label: 'DEMO', message: 'LIVE', color: '4ade80', logo: 'vercel', style: 'flat-square' }, demo) : '',
+        docs ? badgeMd({ label: 'DOCS', message: 'README', color: '0d8f3a', logo: 'gitbook', style: 'flat-square' }, docs) : '',
         c.showStats !== false
           ? badgeMd({ label: 'STARS' }, `${url}/stargazers`, `https://img.shields.io/github/stars${repoPath}?style=flat-square&color=4ade80&label=STARS&labelColor=03130b`)
           : '',
-        badgeMd({ label: 'ISSUES', message: 'OPEN', color: 'eab308', logo: 'github', style: 'flat-square' }, `${url}/issues`),
-      ].filter(Boolean).join('<br>');
+      ].filter(Boolean).join(' &nbsp; ');
 
-      p(`| \`${pad2(Number(x.order) || gi + 1)}\` | ${main} | ${access} |`);
+      p(
+        `- **⬡ [${esc(x.name)}](${url})**${x.featured ? ' &nbsp; ★ \`FEATURED\`' : ''} &nbsp;<sub>${esc(x.title || '')}</sub> &nbsp;—&nbsp; ${esc(x.desc)}${tags ? ` &nbsp;<sub>${tags.trim()}</sub>` : ''}` +
+        `<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${badgeRow}${x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''}`,
+      );
     }
     p('', '<br>', '');
   });
 
   if (!total) {
-    p('|  |  |', '|:---:|:---|', '| `00` | _暂无作品 — 在 `projects.json` 的 `projects` 数组里新增一条，重跑 `node build.mjs` 即可。_ |', '', '<br>', '');
+    p('- _暂无作品 — 在 `projects.json` 的 `projects` 数组里新增一条，重跑 `node build.mjs` 即可。_', '', '<br>', '');
   }
 
   /* --- tech stack --- */
@@ -366,10 +360,10 @@ function renderReadme(d, customBlock) {
     const chunks = [];
     for (let i = 0; i < d.techStack.length; i += 7) chunks.push(d.techStack.slice(i, i + 7));
     p(
-      '## `$ cat /etc/stack.list` <sub>技术栈矩阵</sub>',
+      '## 🧰 tech-stack <sub>技术栈矩阵</sub>',
       '',
       '<details>',
-      `<summary>▸ ${d.techStack.length} modules loaded — 展开查看技术标签</summary>`,
+      `<summary>▸ Tell me more · ${d.techStack.length} modules loaded — 展开查看技术标签</summary>`,
       '',
       '<br>',
       '',
@@ -384,7 +378,7 @@ function renderReadme(d, customBlock) {
 
   /* --- connect --- */
   if ((c.links || []).length) {
-    p(`## \`$ whois ${esc(c.owner)}\` <sub>联络与入口</sub>`, '', '<div align="center">', '  <p>');
+    p(`## 🤝 connect <sub>联络与入口 · whois ${esc(c.owner)}</sub>`, '', '<div align="center">', '  <p>');
     for (const l of c.links) {
       p(`    ${badgeHtml({ label: l.label, color: '00ff41', style: 'for-the-badge' }, l.url)}`);
     }
@@ -399,7 +393,7 @@ function renderReadme(d, customBlock) {
     '---',
     '',
     '<div align="center">',
-    `  <sub>// AUTO BUILD &nbsp;·&nbsp; <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced ${today} &nbsp;·&nbsp; ${esc(c.displayName)}</sub>`,
+    `  <sub>Made with 💚 by ${esc(c.displayName)} &nbsp;·&nbsp; auto build: <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced ${today}</sub>`,
     '</div>',
     '',
   );
