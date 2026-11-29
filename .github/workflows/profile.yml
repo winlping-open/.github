@@ -1,0 +1,53 @@
+name: Build Profile README
+
+# 用在 winlping-open/.github 仓库（组织主页 README 所在仓库）。
+# 改完 profile/projects.json 推上去即自动重建；每周一还会自动发现新开的公开仓库。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/projects.json'
+      - 'profile/build.mjs'
+      - 'profile/assets/hero.template.svg'
+      - '.github/workflows/profile.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate projects.json
+        run: node profile/build.mjs --check
+
+      - name: Sync public repos and rebuild
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/build.mjs --sync
+
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A profile/
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "chore(profile): auto rebuild README [skip ci]"
+            git push
+          fi
