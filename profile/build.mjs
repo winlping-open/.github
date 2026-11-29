@@ -26,10 +26,10 @@ const WANT_CHECK = argv.has('--check');
 const WANT_PREVIEW = !argv.has('--no-preview');
 
 const STATUS = {
-  active:   { label: 'ACTIVE',   badge: '● ACTIVE',   color: '00ff41' },
-  wip:      { label: 'WIP',      badge: '● WIP',      color: 'eab308' },
-  planning: { label: 'PLANNING', badge: '● PLANNING', color: '38bdf8' },
-  archived: { label: 'ARCHIVED', badge: '● INACTIVE', color: '94a3b8' },
+  active:   { label: 'ACTIVE',   badge: '● ACTIVE',   color: '58a6ff' },
+  wip:      { label: 'WIP',      badge: '● WIP',      color: 'd29922' },
+  planning: { label: 'PLANNING', badge: '● PLANNING', color: '58a6ff' },
+  archived: { label: 'ARCHIVED', badge: '● INACTIVE', color: '8b949e' },
 };
 
 const LANG_COLOR = {
@@ -89,7 +89,7 @@ function xml(value) {
 
 const shieldPart = (s) => encodeURIComponent(String(s).replace(/-/g, '--').replace(/ /g, '_'));
 
-function badgeUrl({ label, message, color = '22d3ee', labelColor = '03130b', logo = '', logoColor = 'dcffe4', style = 'flat-square' }) {
+function badgeUrl({ label, message, color = '58a6ff', labelColor = '0d1117', logo = '', logoColor = 'e6edf3', style = 'flat-square' }) {
   let path;
   if (!label) path = `${shieldPart(message ?? label)}-${color}`;
   else if (message === undefined || message === '') path = `${shieldPart(label)}-${color}`;
@@ -266,11 +266,11 @@ function renderReadme(d, customBlock) {
     '',
     '<div align="center">',
     '  <p>',
-    `    ${badgeHtml({ label: 'REPOS', message: pad2(total), color: '00ff41', logo: 'github', style: 'for-the-badge' }, `https://github.com/${c.owner}?tab=repositories`)}`,
-    `    ${badgeHtml({ label: 'ACTIVE', message: pad2(activeCount), color: '4ade80', logo: 'git', style: 'for-the-badge' })}`,
-    `    ${badgeHtml({ label: 'OPEN SOURCE', color: '22c55e', style: 'for-the-badge' })}`,
-    `    ${badgeHtml({ label: 'BUILD', message: 'PASSING', color: '0d8f3a', logo: 'githubactions', style: 'for-the-badge' })}`,
-    `    ${badgeHtml({ label: 'LAST SYNC', message: today, color: '94a3b8', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'REPOS', message: pad2(total), color: '58a6ff', logo: 'github', style: 'for-the-badge' }, `https://github.com/${c.owner}?tab=repositories`)}`,
+    `    ${badgeHtml({ label: 'ACTIVE', message: pad2(activeCount), color: '3fb950', logo: 'git', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'OPEN SOURCE', color: 'a371f7', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'BUILD', message: 'PASSING', color: '3fb950', logo: 'githubactions', style: 'for-the-badge' })}`,
+    `    ${badgeHtml({ label: 'LAST SYNC', message: today, color: '8b949e', style: 'for-the-badge' })}`,
     '  </p>',
     '</div>',
     '',
@@ -330,22 +330,21 @@ function renderReadme(d, customBlock) {
       const repoPath = new URL(url).pathname.replace(/\/$/, '');
       const tags = (x.tags || []).map((t) => ` \`${esc(t)}\``).join(' ·');
       const langBadge = x.lang && x.lang !== '—'
-        ? badgeMd({ label: '', message: x.lang, alt: x.lang, color: LANG_COLOR[x.lang] || '22d3ee', logo: LANG_LOGO[x.lang] || '', style: 'flat-square' })
+        ? badgeMd({ label: '', message: x.lang, alt: x.lang, color: LANG_COLOR[x.lang] || '58a6ff', logo: LANG_LOGO[x.lang] || '', style: 'flat-square' })
         : '';
+
+      const links = [];
+      if (demo) links.push(`[▸ demo](${demo})`);
+      if (docs) links.push(`[▸ docs](${docs})`);
 
       const badgeRow = [
         langBadge,
-        badgeMd({ label: st.badge, color: st.color, style: 'for-the-badge' }),
-        demo ? badgeMd({ label: 'DEMO', message: 'LIVE', color: '4ade80', logo: 'vercel', style: 'flat-square' }, demo) : '',
-        docs ? badgeMd({ label: 'DOCS', message: 'README', color: '0d8f3a', logo: 'gitbook', style: 'flat-square' }, docs) : '',
-        c.showStats !== false
-          ? badgeMd({ label: 'STARS' }, `${url}/stargazers`, `https://img.shields.io/github/stars${repoPath}?style=flat-square&color=4ade80&label=STARS&labelColor=03130b`)
-          : '',
+        badgeMd({ label: st.badge, color: st.color, style: 'flat-square' }),
       ].filter(Boolean).join(' &nbsp; ');
 
       p(
         `- **⬡ [${esc(x.name)}](${url})**${x.featured ? ' &nbsp; ★ \`FEATURED\`' : ''} &nbsp;<sub>${esc(x.title || '')}</sub> &nbsp;—&nbsp; ${esc(x.desc)}${tags ? ` &nbsp;<sub>${tags.trim()}</sub>` : ''}` +
-        `<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${badgeRow}${x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''}`,
+        `<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${badgeRow}${x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''}${links.length ? ` &nbsp; ${links.join(' &nbsp; ')}` : ''}`,
       );
     }
     p('', '<br>', '');
@@ -380,7 +379,7 @@ function renderReadme(d, customBlock) {
   if ((c.links || []).length) {
     p(`## 🤝 connect <sub>联络与入口 · whois ${esc(c.owner)}</sub>`, '', '<div align="center">', '  <p>');
     for (const l of c.links) {
-      p(`    ${badgeHtml({ label: l.label, color: '00ff41', style: 'for-the-badge' }, l.url)}`);
+      p(`    ${badgeHtml({ label: l.label, color: '58a6ff', style: 'for-the-badge' }, l.url)}`);
     }
     p('  </p>', '</div>', '', '<br>', '');
   }

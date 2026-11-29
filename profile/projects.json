@@ -1,6 +1,5 @@
 {
   "_readme": "唯一数据源。增/删/改作品只动 projects 数组，然后执行 `node build.mjs`。config 改站点信息，groups 改分区，techStack 改技术栈。",
-
   "config": {
     "owner": "winlping-open",
     "displayName": "Winlping Open Source",
@@ -11,27 +10,68 @@
     "assetBase": "https://raw.githubusercontent.com/winlping-open/.github/main/profile/assets",
     "showStats": true,
     "showTechStack": true,
-    "excludeFromSync": [".github"],
+    "excludeFromSync": [
+      ".github"
+    ],
     "links": [
-      { "label": "ORGANIZATION", "url": "https://github.com/winlping-open" },
-      { "label": "DISCUSSIONS", "url": "https://github.com/orgs/winlping-open/discussions" },
-      { "label": "ISSUES", "url": "https://github.com/winlping-open/.github/issues" }
+      {
+        "label": "ORGANIZATION",
+        "url": "https://github.com/winlping-open"
+      },
+      {
+        "label": "DISCUSSIONS",
+        "url": "https://github.com/orgs/winlping-open/discussions"
+      },
+      {
+        "label": "ISSUES",
+        "url": "https://github.com/winlping-open/.github/issues"
+      }
     ]
   },
-
   "groups": [
-    { "id": "infra",   "label": "INFRASTRUCTURE", "subtitle": "基础设施 / 核心组件", "icon": "◈" },
-    { "id": "toolkit", "label": "TOOLKITS",       "subtitle": "工具库 / 效率组件",   "icon": "◇" },
-    { "id": "lab",     "label": "LAB",            "subtitle": "实验项目 / 想法验证", "icon": "◈" }
+    {
+      "id": "infra",
+      "label": "INFRASTRUCTURE",
+      "subtitle": "基础设施 / 核心组件",
+      "icon": "◈"
+    },
+    {
+      "id": "toolkit",
+      "label": "TOOLKITS",
+      "subtitle": "工具库 / 效率组件",
+      "icon": "◇"
+    },
+    {
+      "id": "lab",
+      "label": "LAB",
+      "subtitle": "实验项目 / 想法验证",
+      "icon": "◈"
+    }
   ],
-
   "techStack": [
-    "Java", "Go", "Python", "JavaScript", "TypeScript", "React",
-    "Spring Boot", "Spring Cloud", "Gin", "K8s", "Prometheus", "Grafana",
-    "CI/CD", "MySQL", "Kafka", "RocketMQ", "Redis", "Elasticsearch",
-    "Hadoop", "HBase", "Flink", "AI"
+    "Java",
+    "Go",
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Spring Boot",
+    "Spring Cloud",
+    "Gin",
+    "K8s",
+    "Prometheus",
+    "Grafana",
+    "CI/CD",
+    "MySQL",
+    "Kafka",
+    "RocketMQ",
+    "Redis",
+    "Elasticsearch",
+    "Hadoop",
+    "HBase",
+    "Flink",
+    "AI"
   ],
-
   "projects": [
     {
       "name": "fast-gateway",
@@ -44,7 +84,11 @@
       "license": "Apache-2.0",
       "status": "active",
       "group": "infra",
-      "tags": ["Gateway", "微服务", "Gin"],
+      "tags": [
+        "Gateway",
+        "微服务",
+        "Gin"
+      ],
       "featured": true,
       "order": 1
     }
