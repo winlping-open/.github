@@ -19,7 +19,7 @@
 
 ## 👋 Hey, this is Winlping Open Source
 
-涵盖后端、前端、大数据、云原生、AI 等领域，持续开放可复用的工程实践。
+围绕微服务架构、云原生基础设施、大数据处理与 AI 应用构建开放组件，所有项目生产可用、文档完备、开箱即用。
 
 > **01** open works &nbsp;·&nbsp; **01** actively maintained &nbsp;·&nbsp; **100%** open source
 

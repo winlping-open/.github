@@ -6,7 +6,7 @@
     "handle": "WINLPING_OPEN",
     "tagline": "API GATEWAY / TOOLKITS / INFRASTRUCTURE COMPONENTS",
     "taglineZh": "技术分享 · 项目实战 · 开源交流",
-    "intro": "涵盖后端、前端、大数据、云原生、AI 等领域，持续开放可复用的工程实践。",
+    "intro": "围绕微服务架构、云原生基础设施、大数据处理与 AI 应用构建开放组件，所有项目生产可用、文档完备、开箱即用。",
     "assetBase": "https://raw.githubusercontent.com/winlping-open/.github/main/profile/assets",
     "showStats": true,
     "showTechStack": true,
