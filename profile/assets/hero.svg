@@ -68,7 +68,7 @@
   <text x="60" y="230" font-size="13" fill="#58a6ff">“An open ecosystem of reusable infrastructure components.”</text>
   <text x="60" y="262" font-size="12" letter-spacing="1.6" fill="#8b949e">技术分享 · 项目实战 · 开源交流 · 涵盖后端、前端、大数据、云原生、AI 等领域</text>
 
-  <text x="1136" y="308" font-size="10" letter-spacing="1.5" fill="#6e7681" text-anchor="end">REPOS=01 · SYNC=2026-11-29 · PRIMER EDITION</text>
+  <text x="1136" y="308" font-size="10" letter-spacing="1.5" fill="#6e7681" text-anchor="end">REPOS=01 · SYNC=2026-11-30 · PRIMER EDITION</text>
   <rect x="0" y="316" width="1200" height="4" fill="url(#pbrand)"/>
   <rect x="0" y="0" width="1200" height="320" fill="none" stroke="#21262d" stroke-width="1"/>
 </svg>

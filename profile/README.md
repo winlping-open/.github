@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/badge/ACTIVE-01-3fb950?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=e6edf3" alt="ACTIVE" height="22">
     <img src="https://img.shields.io/badge/OPEN_SOURCE-a371f7?style=for-the-badge&labelColor=0d1117" alt="OPEN SOURCE" height="22">
     <img src="https://img.shields.io/badge/BUILD-PASSING-3fb950?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=e6edf3" alt="BUILD" height="22">
-    <img src="https://img.shields.io/badge/LAST_SYNC-2026--11--29-8b949e?style=for-the-badge&labelColor=0d1117" alt="LAST SYNC" height="22">
+    <img src="https://img.shields.io/badge/LAST_SYNC-2026--11--30-8b949e?style=for-the-badge&labelColor=0d1117" alt="LAST SYNC" height="22">
   </p>
 </div>
 
@@ -31,7 +31,7 @@ $ ls -1 ./open-projects
   01  fast-gateway               Go           ACTIVE    Apache-2.0
 
 $ status
-  online  ·  1 project(s)  ·  1 group(s)  ·  synced 2026-11-29
+  online  ·  1 project(s)  ·  1 group(s)  ·  synced 2026-11-30
 ```
 
 <br>
@@ -82,5 +82,5 @@ $ status
 ---
 
 <div align="center">
-  <sub>Made with 💚 by Winlping Open Source &nbsp;·&nbsp; auto build: <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced 2026-11-29</sub>
+  <sub>Made with 💚 by Winlping Open Source &nbsp;·&nbsp; auto build: <code>projects.json</code> → <code>build.mjs</code> → <code>README.md</code> &nbsp;·&nbsp; synced 2026-11-30</sub>
 </div>
