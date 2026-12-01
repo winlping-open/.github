@@ -328,23 +328,29 @@ function renderReadme(d, customBlock) {
       const docs = x.docs ? safeUrl(x.docs, 'docs') : '';
       const demo = x.demo ? safeUrl(x.demo, 'demo') : '';
       const repoPath = new URL(url).pathname.replace(/\/$/, '');
-      const tags = (x.tags || []).map((t) => ` \`${esc(t)}\``).join(' ·');
+      const tagsText = (x.tags || []).map((t) => esc(t)).join(' · ');
       const langBadge = x.lang && x.lang !== '—'
         ? badgeMd({ label: '', message: x.lang, alt: x.lang, color: LANG_COLOR[x.lang] || '58a6ff', logo: LANG_LOGO[x.lang] || '', style: 'flat-square' })
         : '';
 
-      const links = [];
-      if (demo) links.push(`[▸ demo](${demo})`);
-      if (docs) links.push(`[▸ docs](${docs})`);
-
+      /* 第二行：全部统一 flat-square 徽章，高度一致；不含任何文本混排 */
       const badgeRow = [
         langBadge,
         badgeMd({ label: st.badge, color: st.color, style: 'flat-square' }),
+        x.license ? badgeMd({ label: 'LICENSE', message: x.license, color: '8b949e', style: 'flat-square' }) : '',
+        x.featured ? badgeMd({ label: '★ FEATURED', color: 'd29922', style: 'flat-square' }) : '',
+        docs ? badgeMd({ label: 'DOCS', message: 'README', color: 'a371f7', style: 'flat-square' }, docs) : '',
+        demo ? badgeMd({ label: 'DEMO', message: 'LIVE', color: '3fb950', style: 'flat-square' }, demo) : '',
+        c.showStats !== false
+          ? badgeMd({ label: 'STARS' }, `${url}/stargazers`, `https://img.shields.io/github/stars${repoPath}?style=flat-square&color=a371f7&label=STARS&labelColor=0d1117`)
+          : '',
       ].filter(Boolean).join(' &nbsp; ');
 
+      /* 第一行：纯文本统一字号（名称加粗 + 描述），无 <sub>/代码体混排 */
+      const headline = [x.title, x.desc].filter(Boolean).join(' · ');
       p(
-        `- **⬡ [${esc(x.name)}](${url})**${x.featured ? ' &nbsp; ★ \`FEATURED\`' : ''} &nbsp;<sub>${esc(x.title || '')}</sub> &nbsp;—&nbsp; ${esc(x.desc)}${tags ? ` &nbsp;<sub>${tags.trim()}</sub>` : ''}` +
-        `<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${badgeRow}${x.license ? ` &nbsp; <sub>${esc(x.license)}</sub>` : ''}${links.length ? ` &nbsp; ${links.join(' &nbsp; ')}` : ''}`,
+        `- **⬡ [${esc(x.name)}](${url})** &nbsp;—&nbsp; ${esc(headline)}${tagsText ? ` &nbsp;（${tagsText}）` : ''}` +
+        `<br>&nbsp;&nbsp;&nbsp;&nbsp;${badgeRow}`,
       );
     }
     p('', '<br>', '');
