@@ -301,25 +301,14 @@ function renderReadme(d, customBlock) {
     '',
     '<br>',
     '',
-    '## 🛰 open-projects <sub>所有开放作品地址 · PROJECT MATRIX</sub>',
-    '',
-    `> 所有开放作品地址集中于此 · 数据源 \`projects.json\` · 增删改后执行 \`node build.mjs\` 即可刷新`,
+    '## 🛰 open-projects',
     '',
   );
-
-  if (total > 0) {
-    p(
-      '`QUICK JUMP` &nbsp; ' + d.projects.map((x) => `[${esc(x.name)}](${safeUrl(x.url, 'url')})`).join(' &nbsp;·&nbsp; '),
-      '',
-      `<sub>可用分组：${d.groups.map((g) => `\`${esc(g.id)}\``).join(' / ')} &nbsp;·&nbsp; 在 <code>projects.json</code> 新增一条对象并指定 <code>group</code> 即自动归类，删除对象即下架。</sub>`,
-      '',
-    );
-  }
 
   /* --- project groups --- */
   groups.forEach((g, gi) => {
     p(
-      `### ${esc(g.icon || '◈')} ${esc(g.label)} <sub>${esc(g.subtitle || '')}</sub>`,
+      `### ${esc(g.icon || '◈')} ${esc(g.label)}${g.subtitle ? ` · ${esc(g.subtitle)}` : ''}`,
       '',
     );
     for (const x of g.items) {
@@ -365,7 +354,7 @@ function renderReadme(d, customBlock) {
     const chunks = [];
     for (let i = 0; i < d.techStack.length; i += 7) chunks.push(d.techStack.slice(i, i + 7));
     p(
-      '## 🧰 tech-stack <sub>技术栈矩阵</sub>',
+      '## 🧰 tech-stack',
       '',
       '<details>',
       `<summary>▸ Tell me more · ${d.techStack.length} modules loaded — 展开查看技术标签</summary>`,
@@ -383,7 +372,7 @@ function renderReadme(d, customBlock) {
 
   /* --- connect --- */
   if ((c.links || []).length) {
-    p(`## 🤝 connect <sub>联络与入口 · whois ${esc(c.owner)}</sub>`, '', '<div align="center">', '  <p>');
+    p(`## 🤝 connect`, '', '<div align="center">', '  <p>');
     for (const l of c.links) {
       p(`    ${badgeHtml({ label: l.label, color: '58a6ff', style: 'for-the-badge' }, l.url)}`);
     }
